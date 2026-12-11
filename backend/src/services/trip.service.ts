@@ -221,7 +221,7 @@ export async function cancelTrip(id: string) {
   const trip = await Trip.findOneAndUpdate(
     { _id: id, status: "SCHEDULED" },
     { $set: { status: "CANCELLED", bookedSeats: [] } },
-    { new: true },
+    { returnDocument: "after" },
   );
   if (!trip) {
     if (!(await Trip.exists({ _id: id }))) throw new AppError(404, "TRIP_NOT_FOUND", "الرحلة غير موجودة");
@@ -237,17 +237,17 @@ export async function cancelTrip(id: string) {
         refundAmount: "$total", // the company cancelled, so the whole amount is returned
       },
     },
-  ]);
+  ], { updatePipeline: true }); // an update pipeline, so refundAmount can copy each booking's total
   return { trip: await getTrip(id), cancelledBookings: result.modifiedCount };
 }
 
 /** Manual status change from the admin: DEPARTED, then ARRIVED (which completes the bookings). */
 export async function setTripStatus(id: string, status: "DEPARTED" | "ARRIVED") {
-  const allowedFrom = status === "DEPARTED" ? ["SCHEDULED"] : ["SCHEDULED", "DEPARTED"];
+  const allowedFrom: TripStatus[] = status === "DEPARTED" ? ["SCHEDULED"] : ["SCHEDULED", "DEPARTED"];
   const trip = await Trip.findOneAndUpdate(
     { _id: id, status: { $in: allowedFrom } },
     { $set: { status } },
-    { new: true },
+    { returnDocument: "after" },
   );
   if (!trip) {
     if (!(await Trip.exists({ _id: id }))) throw new AppError(404, "TRIP_NOT_FOUND", "الرحلة غير موجودة");

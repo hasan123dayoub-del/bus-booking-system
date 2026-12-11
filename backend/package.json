@@ -10,7 +10,7 @@
     "typecheck": "tsc --noEmit",
     "seed:admin": "tsx src/scripts/seed-admin.ts",
     "seed:demo": "tsx src/scripts/seed-demo.ts",
-    "test": "node --import tsx --test tests/seat-race.test.ts"
+    "test": "node --import tsx --test --test-concurrency=1 tests/seat-race.test.ts tests/trip-cancel.test.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.2",
@@ -19,7 +19,7 @@
     "express": "^5.1.0",
     "helmet": "^8.0.0",
     "jsonwebtoken": "^9.0.2",
-    "mongoose": "^8.24.10",
+    "mongoose": "^9.13.4",
     "node-cron": "^4.6.0",
     "zod": "^4.6.7"
   },

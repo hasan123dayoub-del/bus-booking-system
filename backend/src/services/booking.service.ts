@@ -76,7 +76,7 @@ async function book(input: NewBooking) {
       paymentMethod: input.paymentMethod,
       paymentRef: input.paymentRef,
       channel: input.channel,
-      status: "CONFIRMED",
+      status: "CONFIRMED" as const,
     };
     // Retry on the (very unlikely) booking code collision
     for (let attempt = 0; ; attempt++) {
@@ -174,7 +174,7 @@ async function cancel(booking: BookingDoc, refundPercent: number) {
         refundAmount: Math.round((booking.total * refundPercent) / 100),
       },
     },
-    { new: true },
+    { returnDocument: "after" },
   );
   if (!updated) throw new AppError(409, "NOT_CANCELLABLE", "الحجز ملغى أو مكتمل مسبقاً");
   await Trip.updateOne(
@@ -216,7 +216,7 @@ export async function markRefunded(bookingId: string) {
   const booking = await Booking.findOneAndUpdate(
     { _id: bookingId, status: "CANCELLED", refunded: false },
     { $set: { refunded: true, refundedAt: new Date() } },
-    { new: true },
+    { returnDocument: "after" },
   );
   if (!booking) {
     if (!(await Booking.exists({ _id: bookingId }))) {

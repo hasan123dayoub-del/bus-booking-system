@@ -28,7 +28,7 @@ A team of 3 at Bytes4Future (Aga Khan Foundation), November 2026. I led the proj
 - **Schedules:** daily, weekly and monthly trip schedules that generate the next 30 days of trips (safe to run twice), and trips that switch to *departed* on their own.
 - **Dashboard:** rebuilt the Next.js 16 admin and reception dashboard from the Figma screens: desk booking, passenger lists, buses, trips, schedules, staff and reports.
 - **Mobile:** reworked the React Native (Expo) customer app (67% of its final code) and updated it to SDK 58.
-- **Quality:** automated seat-race tests against a real MongoDB, and GitHub Actions that test the API and build the dashboard and the app on every push.
+- **Quality:** automated seat-race and trip-cancellation tests against a real MongoDB, and GitHub Actions that test the API and build the dashboard and the app on every push.
 - **Deployment:** all three on Vercel (the API as a serverless function next to its MongoDB Atlas database), with a nightly Vercel Cron that resets the demo data.
 - **Docs:** the case study, the presentation and the demo video.
 
@@ -128,7 +128,7 @@ Needs Node.js 20+ and MongoDB (local, or a MongoDB Atlas connection string).
 cd backend
 npm install
 cp .env.example .env
-npm test            # seat-race tests (needs MONGODB_URI; wipes that database)
+npm test            # seat-race and trip-cancellation tests (needs MONGODB_URI; wipes that database)
 npm run seed:demo   # optional: demo staff, buses, schedules, two weeks of bookings (deletes the database first)
 npm run dev
 
