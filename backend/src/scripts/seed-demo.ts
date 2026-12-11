@@ -7,7 +7,7 @@
 import bcrypt from "bcryptjs";
 import { connectDB, disconnectDB } from "../config/db";
 import { env } from "../config/env";
-import { BusClass, BusSize } from "../constants";
+import { BusClass, BusSize, BusStatus, Role } from "../constants";
 import { Booking, Bus, Trip, TripSchedule, User } from "../models";
 import { generateAllTrips, runsOn } from "../services/schedule.service";
 import { newBookingCode } from "../utils/bookingCode";
@@ -32,8 +32,11 @@ export async function seedDemo() {
   for (const m of [User, Bus, Trip, TripSchedule, Booking] as unknown as { deleteMany: (f: object) => Promise<unknown> }[]) await m.deleteMany({});
 
   const hash = await bcrypt.hash(DEMO_PASSWORD, 10);
-  const user = (name: string, p: string, role: string, active = true) =>
-    User.create({ name, phone: normalizeSyrianPhone(p), passwordHash: hash, role, active });
+  const user = (name: string, p: string, role: Role, active = true) => {
+    const phone = normalizeSyrianPhone(p);
+    if (!phone) throw new Error(`Invalid demo phone number: ${p}`);
+    return User.create({ name, phone, passwordHash: hash, role, active });
+  };
 
   await user("مدير النظام", "0900000000", "ADMIN");
   const staff = [
@@ -47,7 +50,7 @@ export async function seedDemo() {
     await user("ريما خليل", "0933245118", "CUSTOMER"),
   ];
 
-  const busRows: [string, BusClass, BusSize, string?][] = [
+  const busRows: [string, BusClass, BusSize, BusStatus?][] = [
     ["أ-214", "REGULAR", "LARGE"],
     ["ب-188", "FIRST_CLASS", "MEDIUM"],
     ["ج-230", "BUSINESS", "LARGE"],

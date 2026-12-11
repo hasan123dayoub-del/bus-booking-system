@@ -1,13 +1,13 @@
 import { Types } from "mongoose";
-import { Frequency, SCHEDULE_DAYS_AHEAD } from "../constants";
+import { CityCode, Frequency, SCHEDULE_DAYS_AHEAD } from "../constants";
 import { Bus, Trip, TripSchedule } from "../models";
 import { AppError } from "../utils/AppError";
 import { addDays, dateParts, localDate, localDateTime } from "../utils/time";
 import { requireActiveBus } from "./bus.service";
 
 interface ScheduleInput {
-  from: string;
-  to: string;
+  from: CityCode;
+  to: CityCode;
   busId: string;
   seatPrice: number;
   departureTime: string;
