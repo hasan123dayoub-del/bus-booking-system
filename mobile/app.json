@@ -3,7 +3,7 @@
     "name": "رحلتي",
     "slug": "rihlati",
     "scheme": "rihlati",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "plugins": [
@@ -28,7 +28,7 @@
     },
     "android": {
       "package": "com.hasandayoub.rihlati",
-      "versionCode": 3,
+      "versionCode": 4,
       "adaptiveIcon": {
         "backgroundColor": "#0F6E56",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -37,6 +37,10 @@
       "predictiveBackGestureEnabled": false,
       "permissions": [
         "android.permission.REQUEST_INSTALL_PACKAGES"
+      ],
+      "blockedPermissions": [
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.DUMP"
       ]
     },
     "web": {
