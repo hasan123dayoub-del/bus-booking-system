@@ -4,6 +4,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import Constants from 'expo-constants';
 import * as Updates from 'expo-updates';
+import { downloadAndInstallApk } from '../lib/apk-installer';
 import { colors, shadow } from '../theme';
 import { Button, T } from './ui';
 
@@ -11,8 +12,9 @@ import { Button, T } from './ui';
  * Two kinds of updates:
  * 1. Over the air (EAS Update): JS and screen changes. expo-updates downloads them in the background
  *    at launch; when one is ready we offer "Update now", otherwise it applies on the next launch.
- * 2. A new APK (native changes): the app compares its version with the latest GitHub release and
- *    offers the download. Android only, because the iPhone version is the web app and updates itself.
+ * 2. A new APK (native changes): the app compares its version with the latest GitHub release, downloads
+ *    the APK inside the app with a progress bar and opens the installer. Android only, because the
+ *    iPhone version is the web app and updates itself.
  */
 
 const LATEST_RELEASE = 'https://api.github.com/repos/hasan123dayoub-del/bus-booking-system/releases/latest';
@@ -94,9 +96,11 @@ function OtaBanner() {
   );
 }
 
-/** Asks to download the new APK when GitHub has a newer release than this app. */
+/** Offers the new APK, downloads it inside the app with a progress bar, then opens the installer. */
 function NewVersionPrompt() {
   const [apk, setApk] = useState<NewApk | null>(null);
+  const [progress, setProgress] = useState<number | null>(null); // null = not downloading
+  const [error, setError] = useState('');
 
   useEffect(() => {
     let alive = true;
@@ -108,9 +112,25 @@ function NewVersionPrompt() {
     };
   }, []);
 
+  async function update(target: NewApk) {
+    setError('');
+    setProgress(0);
+    try {
+      await downloadAndInstallApk(target.url, setProgress);
+      // The installer is open. If the user comes back without installing, offer it again.
+      setProgress(null);
+    } catch {
+      setProgress(null);
+      setError('تعذّر التحميل داخل التطبيق. جرّب مرة أخرى أو حمّله من المتصفح.');
+    }
+  }
+
   if (!apk) return null;
+  const downloading = progress !== null;
   return (
-    <Modal transparent animationType="fade" visible onRequestClose={() => setApk(null)}>
+    <Modal transparent animationType="fade" visible onRequestClose={() => {
+      if (!downloading) setApk(null);
+    }}>
       <View style={styles.backdrop}>
         <View style={[styles.card, shadow]}>
           <View style={styles.iconWrap}>
@@ -118,18 +138,41 @@ function NewVersionPrompt() {
           </View>
           <T w="extraBold" size={20} style={styles.center}>نسخة جديدة من رحلتي</T>
           <T size={14} color={colors.muted} style={styles.center}>
-            النسخة {apk.version} متوفرة. حمّلها وثبّتها فوق النسخة الحالية، وتبقى بياناتك وحجوزاتك كما هي.
+            {downloading
+              ? 'جارٍ تحميل التحديث، وستظهر شاشة التثبيت عند انتهائه.'
+              : `النسخة ${apk.version} متوفرة. تثبَّت فوق النسخة الحالية، وتبقى بياناتك وحجوزاتك كما هي.`}
           </T>
-          <Button
-            label="تحميل التحديث"
-            icon="download-outline"
-            onPress={() => {
-              void Linking.openURL(apk.url);
-              setApk(null);
-            }}
-            style={{ marginTop: 18, alignSelf: 'stretch' }}
-          />
-          <Button label="لاحقاً" variant="link" onPress={() => setApk(null)} style={{ alignSelf: 'stretch' }} />
+
+          {downloading ? (
+            <View style={styles.progressWrap}>
+              <View style={styles.progressTrack}>
+                <View style={[styles.progressFill, { width: `${Math.round(progress * 100)}%` }]} />
+              </View>
+              <T w="bold" size={14} color={colors.primary} style={styles.center}>{`${Math.round(progress * 100)}٪`}</T>
+            </View>
+          ) : (
+            <>
+              {error ? <T size={13} color={colors.bad} style={[styles.center, { marginTop: 8 }]}>{error}</T> : null}
+              <Button
+                label={error ? 'إعادة المحاولة' : 'تحديث الآن'}
+                icon="download-outline"
+                onPress={() => void update(apk)}
+                style={{ marginTop: 18, alignSelf: 'stretch' }}
+              />
+              {error ? (
+                <Button
+                  label="التحميل من المتصفح"
+                  variant="link"
+                  onPress={() => {
+                    void Linking.openURL(apk.url);
+                    setApk(null);
+                  }}
+                  style={{ alignSelf: 'stretch' }}
+                />
+              ) : null}
+              <Button label="لاحقاً" variant="link" onPress={() => setApk(null)} style={{ alignSelf: 'stretch' }} />
+            </>
+          )}
         </View>
       </View>
     </Modal>
@@ -162,4 +205,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   center: { textAlign: 'center' },
+  progressWrap: { alignSelf: 'stretch', marginTop: 18, gap: 8 },
+  progressTrack: { height: 10, borderRadius: 5, backgroundColor: colors.sunk, overflow: 'hidden', flexDirection: 'row-reverse' },
+  progressFill: { height: '100%', borderRadius: 5, backgroundColor: colors.primary },
 });
