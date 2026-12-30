@@ -30,7 +30,11 @@ export default function TripResultsScreen() {
       });
   }, [from, to, date, busClass]);
 
-  useEffect(load, [load]);
+  // Load after the render, not synchronously inside the effect
+  useEffect(() => {
+    const t = setTimeout(load, 0);
+    return () => clearTimeout(t);
+  }, [load]);
 
   // The strip starts at the searched day (or today) and shows 5 days
   const start = params.date ? parseIsoDate(params.date) : new Date();
