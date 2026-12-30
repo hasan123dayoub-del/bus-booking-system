@@ -10,7 +10,8 @@ Full-stack booking system for an intercity bus company in Syria: trips and recur
 
 | | |
 |---|---|
-| 📱 **Customer app** (web build of the React Native app) | [rihlati-hasan.vercel.app](https://rihlati-hasan.vercel.app) |
+| 🤖 **Android app** (latest APK, Android 7+) | [Download rihlati.apk](https://github.com/hasan123dayoub-del/bus-booking-system/releases/latest/download/rihlati.apk) · [all versions](https://github.com/hasan123dayoub-del/bus-booking-system/releases) |
+| 📱 **Customer app** in the browser; on iPhone tap Share → "Add to Home Screen" to install it | [rihlati-hasan.vercel.app](https://rihlati-hasan.vercel.app) |
 | 🖥️ **Admin + reception dashboard** | [rihlati-dashboard-hasan.vercel.app](https://rihlati-dashboard-hasan.vercel.app) |
 | ⚙️ **API** (home page lists the demo accounts) | [rihlati-api-hasan.vercel.app](https://rihlati-api-hasan.vercel.app) |
 
