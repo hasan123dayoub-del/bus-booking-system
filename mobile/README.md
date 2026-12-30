@@ -34,6 +34,6 @@ Installed apps download the update in the background at launch and show "تحد�
 2. `npx eas-cli@latest build -p android --profile preview`
 3. Publish a GitHub release tagged `v<version>` with the APK attached twice: as `rihlati-v<version>.apk` and as `rihlati.apk`. The fixed name keeps the download link `releases/latest/download/rihlati.apk` pointing at the newest version.
 
-Apps on an older version find the release at launch and offer "تحميل التحديث". The new APK installs over the old one (same signing key, kept on Expo), so the user stays signed in.
+Apps on an older version find the release at launch and offer "تحديث الآن": from 1.2.0 the app downloads the APK itself with a progress bar and opens the Android installer (permission `REQUEST_INSTALL_PACKAGES`; the first time, Android asks to allow installs from رحلتي). If the in-app download fails, the user can download from the browser instead. The new APK installs over the old one (same signing key, kept on Expo), so the user stays signed in.
 
 The API address for builds and updates comes from the EAS environment variable `EXPO_PUBLIC_API_URL` (`preview` and `production` environments).
