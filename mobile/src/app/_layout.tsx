@@ -9,6 +9,7 @@ import {
   Cairo_700Bold,
   Cairo_800ExtraBold,
 } from '@expo-google-fonts/cairo';
+import { AppUpdates } from '../components/app-updates';
 import { colors } from '../theme';
 
 export default function RootLayout() {
@@ -35,6 +36,8 @@ export default function RootLayout() {
           >
             <Stack.Screen name="(tabs)" />
           </Stack>
+          {/* "Update ready" bar and the new version prompt (phone release builds only) */}
+          <AppUpdates />
         </View>
       </View>
     </SafeAreaProvider>
