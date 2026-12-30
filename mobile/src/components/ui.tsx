@@ -139,6 +139,7 @@ export function Button({
         v.box,
         (variant === 'primary' || variant === 'danger') && shadow,
         (pressed || disabled) && { opacity: 0.7 },
+        pressed && !disabled && { transform: [{ scale: 0.97 }] },
         style,
       ]}
     >

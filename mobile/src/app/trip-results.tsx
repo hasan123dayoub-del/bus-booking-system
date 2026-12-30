@@ -4,6 +4,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { ClassBadge, ErrorText, GreenHeader, HeaderRow, Loading, Route, T } from '../components/ui';
 import { apiRequest } from '../lib/api';
+import { FadeInUp } from '../components/motion';
 import { BUS_CLASSES, CLASS_INFO, cityName, type BusClass } from '../lib/catalog';
 import { addDays, dayName, isoDate, longDate, parseIsoDate, price, time12 } from '../lib/format';
 import type { Trip } from '../lib/types';
@@ -78,10 +79,11 @@ export default function TripResultsScreen() {
             <T size={13} color={colors.muted} style={{ textAlign: 'center' }}>جرّب يوماً آخر من الشريط أو درجة أخرى.</T>
           </View>
         ) : null}
-        {trips?.map((t) => {
+        {trips?.map((t, i) => {
           const at = new Date(t.departureAt);
           return (
-            <Pressable key={t._id} onPress={() => router.push({ pathname: '/seat-selection', params: { tripId: t._id } })} style={styles.trip}>
+            <FadeInUp key={t._id} index={i}>
+            <Pressable onPress={() => router.push({ pathname: '/seat-selection', params: { tripId: t._id } })} style={({ pressed }) => [styles.trip, pressed && styles.pressed]}>
               <View style={styles.tripTop}>
                 <View>
                   <T w="bold" size={22}>{time12(at)}</T>
@@ -96,6 +98,7 @@ export default function TripResultsScreen() {
                 <T w="bold" size={20} color={colors.primary}>{price(t.seatPrice)}</T>
               </View>
             </Pressable>
+            </FadeInUp>
           );
         })}
       </ScrollView>
@@ -118,6 +121,7 @@ function Chip({ label, active, onPress }: { label: string; active: boolean; onPr
 }
 
 const styles = StyleSheet.create({
+  pressed: { transform: [{ scale: 0.98 }], opacity: 0.92 },
   strip: {
     marginTop: -44,
     marginHorizontal: 16,
