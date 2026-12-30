@@ -13,7 +13,7 @@ Without `EXPO_PUBLIC_API_URL` the app calls port 4000 on the computer that runs 
 
 ## Install on a phone
 
-- **Android:** download the APK from the [latest GitHub release](https://github.com/hasan123dayoub-del/bus-booking-system/releases/latest) (Android 7 and later).
+- **Android:** [download rihlati.apk](https://github.com/hasan123dayoub-del/bus-booking-system/releases/latest/download/rihlati.apk) (always the latest version, Android 7 and later), or pick a version on the [releases page](https://github.com/hasan123dayoub-del/bus-booking-system/releases).
 - **iPhone:** open https://rihlati-hasan.vercel.app, tap Share, then "Add to Home Screen". The web version updates itself on every deploy of `main`.
 
 ## Shipping updates
@@ -32,7 +32,7 @@ Installed apps download the update in the background at launch and show "تحد�
 
 1. Bump `version` (for example 1.1.0 to 1.2.0) and `android.versionCode` in `app.json`.
 2. `npx eas-cli@latest build -p android --profile preview`
-3. Publish a GitHub release tagged `v<version>` with the APK attached.
+3. Publish a GitHub release tagged `v<version>` with the APK attached twice: as `rihlati-v<version>.apk` and as `rihlati.apk`. The fixed name keeps the download link `releases/latest/download/rihlati.apk` pointing at the newest version.
 
 Apps on an older version find the release at launch and offer "تحميل التحديث". The new APK installs over the old one (same signing key, kept on Expo), so the user stays signed in.
 
