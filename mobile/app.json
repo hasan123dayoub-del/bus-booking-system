@@ -45,6 +45,12 @@
       "themeColor": "#0F6E56",
       "backgroundColor": "#F4F6F5",
       "display": "standalone"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6fe757fd-e0ed-4175-b32b-15f92c29fce8"
+      }
+    },
+    "owner": "hasan_dayoub"
   }
 }
