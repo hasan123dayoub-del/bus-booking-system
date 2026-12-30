@@ -1,7 +1,7 @@
 {
   "expo": {
-    "name": "mobile",
-    "slug": "mobile",
+    "name": "رحلتي",
+    "slug": "rihlati",
     "scheme": "rihlati",
     "version": "1.0.0",
     "orientation": "portrait",
@@ -10,17 +10,28 @@
       "expo-router",
       "expo-status-bar",
       "expo-secure-store",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#0F6E56",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 160,
+          "resizeMode": "contain"
+        }
+      ]
     ],
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.hasandayoub.rihlati"
     },
     "android": {
+      "package": "com.hasandayoub.rihlati",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#0F6E56",
         "foregroundImage": "./assets/android-icon-foreground.png",
-        "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false
@@ -28,7 +39,18 @@
     "web": {
       "favicon": "./assets/favicon.png",
       "name": "Rihlati",
-      "shortName": "Rihlati"
-    }
+      "shortName": "Rihlati",
+      "lang": "ar",
+      "dir": "rtl",
+      "themeColor": "#0F6E56",
+      "backgroundColor": "#F4F6F5",
+      "display": "standalone"
+    },
+    "extra": {
+      "eas": {
+        "projectId": "6fe757fd-e0ed-4175-b32b-15f92c29fce8"
+      }
+    },
+    "owner": "hasan_dayoub"
   }
 }

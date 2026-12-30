@@ -19,9 +19,12 @@ export default function BookingsScreen() {
   const [error, setError] = useState('');
   const [cancelling, setCancelling] = useState<Booking | null>(null);
   const [open, setOpen] = useState<string | null>(null);
+  // "Now" for splitting upcoming and past trips, refreshed on every load (not read during render)
+  const [now, setNow] = useState(() => Date.now());
 
   const load = useCallback(async () => {
     setError('');
+    setNow(Date.now());
     const session = await loadSession().catch(() => null);
     if (!session) {
       setSignedIn(false);
@@ -43,7 +46,6 @@ export default function BookingsScreen() {
     }, [load]),
   );
 
-  const now = Date.now();
   const isUpcoming = (b: Booking) => b.status === 'CONFIRMED' && !!b.trip && new Date(b.trip.departureAt).getTime() > now;
   const upcoming = (bookings ?? []).filter(isUpcoming);
   const shown = tab === 'upcoming' ? upcoming : (bookings ?? []).filter((b) => !isUpcoming(b));
