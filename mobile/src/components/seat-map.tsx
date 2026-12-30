@@ -1,6 +1,7 @@
-import { Pressable, StyleSheet, View } from 'react-native';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { colors } from '../theme';
+import { useBounce } from './motion';
 import { T } from './ui';
 import type { SeatMap } from '../lib/types';
 
@@ -11,7 +12,9 @@ const GAP = 8;
 type SeatState = 'available' | 'booked' | 'selected';
 
 function Seat({ n, state, onPress }: { n: number; state: SeatState; onPress: () => void }) {
+  const scale = useBounce(state === 'selected');
   return (
+    <Animated.View style={{ transform: [{ scale }] }}>
     <Pressable
       onPress={onPress}
       disabled={state === 'booked'}
@@ -26,6 +29,7 @@ function Seat({ n, state, onPress }: { n: number; state: SeatState; onPress: () 
         </T>
       )}
     </Pressable>
+    </Animated.View>
   );
 }
 

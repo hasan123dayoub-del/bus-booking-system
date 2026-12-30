@@ -3,6 +3,7 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { Redirect, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FadeInUp, PopIn } from '../components/motion';
 import { Button, GreenHeader, Route, SeatChip, T } from '../components/ui';
 import { getLastBooking } from '../lib/booking-draft';
 import { cityName } from '../lib/catalog';
@@ -20,14 +21,17 @@ export default function BookingConfirmationScreen() {
     <ScrollView style={{ flex: 1, backgroundColor: colors.canvas }} contentContainerStyle={{ paddingBottom: insets.bottom + 24 }}>
       <GreenHeader height={290}>
         <View style={{ alignItems: 'center', marginTop: 28 }}>
-          <View style={styles.check}>
-            <Ionicons name="checkmark" size={36} color={colors.primary} />
-          </View>
+          <PopIn delay={150}>
+            <View style={styles.check}>
+              <Ionicons name="checkmark" size={36} color={colors.primary} />
+            </View>
+          </PopIn>
           <T w="bold" size={30} color="#fff" style={{ textAlign: 'center', marginTop: 16 }}>تم الحجز بنجاح</T>
           <T size={15} color="rgba(255,255,255,0.85)" style={{ textAlign: 'center' }}>احتفظ بالرمز التالي، ستحتاجه عند الصعود</T>
         </View>
       </GreenHeader>
 
+      <FadeInUp delay={300}>
       <View style={[styles.ticket, shadow]}>
         <View style={styles.codeBox}>
           <T size={14} color={colors.muted} style={{ textAlign: 'center' }}>رمز الحجز</T>
@@ -56,6 +60,7 @@ export default function BookingConfirmationScreen() {
           <T w="medium" size={16}>{price(booking.total)}</T>
         </Row>
       </View>
+      </FadeInUp>
 
       <View style={styles.note}>
         <Ionicons name="information-circle-outline" size={22} color={colors.wait} />

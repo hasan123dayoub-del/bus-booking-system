@@ -11,12 +11,16 @@
       },
       "env": {
         "EXPO_PUBLIC_API_URL": "https://rihlati-api-hasan.vercel.app/api"
-      }
+      },
+      "channel": "preview",
+      "environment": "preview"
     },
     "production": {
       "env": {
         "EXPO_PUBLIC_API_URL": "https://rihlati-api-hasan.vercel.app/api"
-      }
+      },
+      "channel": "production",
+      "environment": "production"
     }
   }
 }
