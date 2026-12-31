@@ -135,7 +135,7 @@ interface TripInput {
 
 async function assertBusFree(busId: string, departureAt: Date, exceptTripId?: string) {
   const clash = await Trip.exists({
-    busId,
+    busId: { $eq: busId },
     departureAt,
     status: { $ne: "CANCELLED" },
     ...(exceptTripId ? { _id: { $ne: exceptTripId } } : {}),

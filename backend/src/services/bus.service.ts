@@ -76,7 +76,7 @@ export async function deleteBus(id: string) {
 
 /** The bus must exist and be in service to get new trips. */
 export async function requireActiveBus(busId: string) {
-  const bus = await Bus.findById(busId);
+  const bus = await Bus.findOne({ _id: { $eq: busId } });
   if (!bus) throw new AppError(404, "BUS_NOT_FOUND", "الباص غير موجود");
   if (bus.status !== "ACTIVE") {
     throw new AppError(409, "BUS_IN_MAINTENANCE", "الباص في الصيانة ولا يمكن إسناد رحلات له");

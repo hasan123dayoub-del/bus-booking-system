@@ -7,7 +7,7 @@ export async function listReceptionists() {
 }
 
 export async function createReceptionist(input: { name: string; phone: string; password: string }) {
-  if (await User.exists({ phone: input.phone })) {
+  if (await User.exists({ phone: { $eq: input.phone } })) {
     throw new AppError(409, "PHONE_TAKEN", "هذا الرقم مسجّل مسبقاً");
   }
   return User.create({
@@ -24,7 +24,7 @@ export async function updateReceptionist(
 ) {
   const user = await User.findOne({ _id: id, role: "RECEPTIONIST" });
   if (!user) throw new AppError(404, "USER_NOT_FOUND", "موظف الاستقبال غير موجود");
-  if (input.phone && input.phone !== user.phone && (await User.exists({ phone: input.phone }))) {
+  if (input.phone && input.phone !== user.phone && (await User.exists({ phone: { $eq: input.phone } }))) {
     throw new AppError(409, "PHONE_TAKEN", "هذا الرقم مسجّل مسبقاً");
   }
   if (input.name !== undefined) user.name = input.name;
