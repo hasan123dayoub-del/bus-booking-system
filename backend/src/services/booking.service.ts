@@ -38,7 +38,7 @@ interface NewBooking {
  * exactly one wins, the other gets 409.
  */
 async function book(input: NewBooking) {
-  const trip = await Trip.findById(input.tripId);
+  const trip = await Trip.findOne({ _id: { $eq: input.tripId } });
   if (!trip) throw new AppError(404, "TRIP_NOT_FOUND", "الرحلة غير موجودة");
   if (trip.status !== "SCHEDULED" || trip.departureAt <= new Date()) {
     throw new AppError(409, "TRIP_CLOSED", "الحجز مغلق لهذه الرحلة");
@@ -241,7 +241,7 @@ export async function createStaffBooking(
   },
 ) {
   // Link to the customer's app account when the phone is known, so it shows in "My bookings"
-  const account = await User.findOne({ phone: input.customerPhone, role: "CUSTOMER" }).select("_id");
+  const account = await User.findOne({ phone: { $eq: input.customerPhone }, role: "CUSTOMER" }).select("_id");
   const booking = await book({
     tripId: input.tripId,
     seats: input.seats,
