@@ -30,7 +30,7 @@ Installed apps download the update in the background at launch and show "تحد�
 
 **Native changes (new native library, Expo SDK upgrade, icon, splash, permissions): new APK**
 
-1. Bump `version` (for example 1.1.0 to 1.2.0) and `android.versionCode` in `app.json`.
+1. Bump `version` in `app.json` (for example 1.1.0 to 1.2.0). `versionCode` is raised by EAS on every build (`appVersionSource: remote` + `autoIncrement`), so leave it alone.
 2. `npx eas-cli@latest build -p android --profile preview`
 3. Publish a GitHub release tagged `v<version>` with the APK attached twice: as `rihlati-v<version>.apk` and as `rihlati.apk`. The fixed name keeps the download link `releases/latest/download/rihlati.apk` pointing at the newest version.
 
