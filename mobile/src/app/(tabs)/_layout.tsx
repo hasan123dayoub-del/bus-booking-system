@@ -1,5 +1,6 @@
 import { Tabs } from 'expo-router';
 import { View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Ionicons } from '@expo/vector-icons';
 import { colors, fonts } from '../../theme';
 
@@ -10,6 +11,8 @@ const TABS: Record<string, { label: string; icon: keyof typeof Ionicons.glyphMap
 };
 
 export default function TabLayout() {
+  // A fixed height hid the bar under the 3-button navigation bar: grow it by the bottom inset.
+  const bottom = useSafeAreaInsets().bottom;
   return (
     <Tabs
       screenOptions={({ route }) => ({
@@ -17,8 +20,9 @@ export default function TabLayout() {
         tabBarActiveTintColor: colors.primary,
         tabBarInactiveTintColor: '#8E9A96',
         tabBarStyle: {
-          height: 84,
+          height: 74 + bottom,
           paddingTop: 10,
+          paddingBottom: bottom + 8,
           borderTopWidth: 0,
           borderTopLeftRadius: 28,
           borderTopRightRadius: 28,

@@ -128,7 +128,7 @@ export default function AccountScreen() {
       style={styles.screen}
       contentContainerStyle={[
         styles.content,
-        { paddingTop: insets.top + 22, paddingBottom: insets.bottom + 28 },
+        { paddingTop: insets.top + 22, paddingBottom: insets.bottom + 100 },
       ]}
       showsVerticalScrollIndicator={false}
     >
