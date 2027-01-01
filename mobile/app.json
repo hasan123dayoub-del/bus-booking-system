@@ -19,6 +19,12 @@
           "imageWidth": 160,
           "resizeMode": "contain"
         }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": false
+        }
       ]
     ],
     "userInterfaceStyle": "light",

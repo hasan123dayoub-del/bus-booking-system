@@ -13,6 +13,7 @@ import type { Booking } from '../../lib/types';
 import { colors, shadow } from '../../theme';
 
 export default function BookingsScreen() {
+  const insets = useSafeAreaInsets();
   const [bookings, setBookings] = useState<Booking[] | null>(null);
   const [signedIn, setSignedIn] = useState(true);
   const [tab, setTab] = useState<'upcoming' | 'past'>('upcoming');
@@ -62,7 +63,7 @@ export default function BookingsScreen() {
       </View>
 
       <ScrollView
-        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 110, gap: 14 }}
+        contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 100, gap: 14 }}
         refreshControl={<RefreshControl refreshing={false} onRefresh={load} tintColor={colors.primary} />}
       >
         <ErrorText message={error} />
