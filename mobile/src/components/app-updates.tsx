@@ -116,7 +116,7 @@ function NewVersionPrompt() {
     setError('');
     setProgress(0);
     try {
-      await downloadAndInstallApk(target.url, setProgress);
+      await downloadAndInstallApk(target.url, target.version, setProgress);
       // The installer is open. If the user comes back without installing, offer it again.
       setProgress(null);
     } catch {
